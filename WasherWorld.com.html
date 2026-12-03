@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Washer World | Washing Machines & Parts</title>
+<style>
+:root{--navy:#10243a;--blue:#1769aa;--pale:#eef5fb;--ink:#172536;--muted:#627286;--line:#dce5ed}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#f7f9fc}
+header{background:var(--navy);color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.35rem}.logo span{color:#8cc8ff}nav a{color:#eaf4ff;text-decoration:none;margin-left:18px}
+.hero{padding:58px 5%;background:linear-gradient(115deg,#e7f2fc,#f8fbff);display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(2rem,4vw,3.5rem);line-height:1.05;margin:0 0 16px;color:var(--navy)}
+.hero p{color:var(--muted);font-size:1.08rem;line-height:1.6;max-width:650px}
+.hero-art{background:white;border:1px solid var(--line);border-radius:24px;padding:28px;text-align:center;font-size:5rem;box-shadow:0 14px 35px #10243a12}
+.btn{display:inline-block;border:0;border-radius:10px;padding:12px 18px;background:var(--blue);color:white;font-weight:700;text-decoration:none;cursor:pointer}
+main{max-width:1180px;margin:36px auto;padding:0 20px}.section-title{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+h2{color:var(--navy);margin:0 0 8px}.muted{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.stat{background:white;border:1px solid var(--line);border-radius:12px;padding:14px}.stat strong{display:block;font-size:1.45rem;color:var(--navy)}.stat span{font-size:.88rem;color:var(--muted)}.filters{margin:22px 0;padding:18px;background:white;border:1px solid var(--line);border-radius:16px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px}
+input,select{width:100%;padding:12px;border:1px solid #cbd7e2;border-radius:9px;background:white;font:inherit}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.pic{height:150px;background:var(--pale);display:grid;place-items:center;font-size:4rem}.details{padding:17px}.details h3{margin:0 0 8px;color:var(--navy)}
+.tag{display:inline-block;font-size:.78rem;padding:5px 8px;border-radius:20px;background:#e7f2fc;color:#14558c;margin:0 5px 8px 0}
+.details p{color:var(--muted);line-height:1.45}.details button{width:100%;margin-top:8px}
+.vendor-window{display:flex;gap:16px;overflow-x:auto;padding:8px 2px 16px;scroll-snap-type:x mandatory}.vendor-card{flex:0 0 min(420px,88vw);display:grid;grid-template-columns:90px 1fr;gap:16px;align-items:start;background:#f8fbff;border:1px solid var(--line);border-radius:14px;padding:16px;scroll-snap-align:start}.vendor-icon{height:90px;border-radius:12px;background:var(--pale);display:grid;place-items:center;font-size:2.8rem}.vendor-details h3{margin:8px 0;color:var(--navy)}.vendor-details p{color:var(--muted);line-height:1.45}.vendor-note{font-size:.85rem}.notice{background:#fff8e9;border:1px solid #f1d9a8;padding:14px;border-radius:12px;color:#6b4b12;margin:20px 0}
+section.info{margin:48px 0;background:white;border:1px solid var(--line);padding:26px;border-radius:16px}
+footer{background:var(--navy);color:#dce9f5;padding:28px 5%;margin-top:50px}footer a{color:#9ed1ff}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.filters{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.grid,.filters,.stats{grid-template-columns:1fr}nav a{margin:0 12px 0 0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">WASHER <span>WORLD</span></div>
+  <nav><a href="#shop">Shop</a><a href="#parts">Parts</a><a href="#about">About</a><a href="#vendors">Vendors</a><a href="#contact">Contact</a></nav>
+</header>
+<div class="hero">
+  <div><h1>Washing machines & parts, all in one place.</h1>
+  <p>Browse ordinary home washing machines only, plus a separate section for washing-machine spare parts and accessories. No laundromat or industrial machines.</p>
+  <a class="btn" href="#shop">Browse products</a></div>
+  <div class="hero-art" aria-label="Washing machine illustration">🧺</div>
+</div>
+<main>
+  <div class="section-title" id="shop"><div><h2>Browse the catalogue</h2><div class="muted">Example categories with links to outside sellers. Search by product, brand, condition, category or model number.</div></div></div>
+  <div class="stats" id="stats" aria-live="polite"></div>
+  <div class="filters">
+    <input id="search" placeholder="Search products or parts…" aria-label="Search products">
+    <select id="brand"><option value="">All brands</option></select>
+    <select id="condition"><option value="">New & used</option><option>New</option><option>Used</option></select>
+    <select id="category"><option value="">All categories</option><option>Washing machine</option><option>Spare part</option><option>Accessory</option><option>Older model</option></select>
+  </div>
+  <div class="notice"><strong>Important:</strong> Machine links go to home-washing-machine listings. Spare-part links go to a separate parts catalogue. These are outside websites, not WasherWorld stock. Check the exact model, whether the item is for home use, current availability, price, delivery and warranty with the seller.</div>
+  <div class="grid" id="products"></div>
+  <section class="info" id="parts"><h2>Spare parts & accessories</h2><p class="muted">Find drain pumps, door seals, inlet hoses, motors, door locks, filters, belts and other replacement parts. Always match the part number and appliance model before ordering.</p><a class="btn" href="#contact">Ask about a part</a></section>
+  <section class="info" id="vendors">
+    <h2>Where to browse machines and parts</h2>
+    <p class="muted">These are separate outside websites: one for new home washing machines, one for new and used listings (including older models), and one for spare parts. WasherWorld does not sell or hold this stock.</p>
+    <div class="vendor-window" aria-label="Scrollable washing-machine stores and parts suppliers">
+      <article class="vendor-card">
+        <div class="vendor-icon">🧺</div>
+        <div class="vendor-details">
+          <span class="tag">New home washing machines</span>
+          <h3>Mansour Store</h3>
+          <p>Browse complete household washers. Its washing-machine page lists home models from LG, Samsung, Bosch and Beko, with front-load and top-load options.</p>
+          <a class="btn" href="https://mansour-store.com/collections/washing-machines" target="_blank" rel="noopener noreferrer">Browse home washing machines</a>
+          <p class="vendor-note">Check the exact model, current stock, price, delivery area and warranty with the store.</p>
+        </div>
+      </article>
+      <article class="vendor-card">
+        <div class="vendor-icon">♻️</div>
+        <div class="vendor-details">
+          <span class="tag">New, used and older models</span>
+          <h3>Dubizzle Egypt</h3>
+          <p>Browse household washing-machine listings, including used machines and older models. Use the brand and condition filters to narrow the listings.</p>
+          <a class="btn" href="https://www.dubizzle.com.eg/en/electronics-home-appliances/home-appliances/washers-and-dryers/" target="_blank" rel="noopener noreferrer">Browse new and used washers</a>
+          <p class="vendor-note">Listings are posted by sellers. Ask a parent to help check the seller, machine condition, model number, testing, price and delivery before contacting anyone or arranging a visit.</p>
+        </div>
+      </article>
+      <article class="vendor-card">
+        <div class="vendor-icon">⚙️</div>
+        <div class="vendor-details">
+          <span class="tag">Washing-machine spare parts</span>
+          <h3>FAJ Trading</h3>
+          <p>Browse a separate catalogue of washer parts, including belts, drain pumps and LG replacement parts. Match every part to the exact washer model.</p>
+          <a class="btn" href="https://www.fajtradingllc.com/collections/washing-machine-spare-parts/" target="_blank" rel="noopener noreferrer">Browse washing-machine parts</a>
+          <p class="vendor-note">The catalogue can include parts for home and commercial machines. Check that each item is specifically compatible with a household washer and confirm stock and delivery.</p>
+        </div>
+      </article>
+      <article class="vendor-card">
+        <div class="vendor-icon">🛠️</div>
+        <div class="vendor-details">
+          <span class="tag">Used and older home washers</span>
+          <h3>OpenSooq Egypt</h3>
+          <p>Another household washing-machine listings page where older and used models may appear.</p>
+          <a class="btn" href="https://eg.opensooq.com/en/giza/electronics-and-appliances/clothes-washing-machines" target="_blank" rel="noopener noreferrer">Browse Giza washer listings</a>
+          <p class="vendor-note">Listings change. Ask a parent to help check the seller, model, condition and safe delivery arrangements.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="info" id="about"><h2>Home washing machines only</h2><p class="muted">WasherWorld is focused on ordinary household front-load and top-load washing machines, including household washer-dryers. Commercial laundromat and industrial machines are not included. Spare parts are shown separately. Used-item listings should include condition, age, test status, warranty and delivery details. New-item listings should include the exact model, capacity and seller warranty.</p><h3>Brands covered</h3><p class="muted">AEG, Admiral, Amana, Ariston, Asko, Beko, Blomberg, Bosch, Brandt, Candy, Daewoo, Electrolux, Frigidaire, Fresh, General Electric, Gorenje, Haier, Hisense, Hoover, Hotpoint, Indesit, Kenmore, KitchenAid, LG, Midea, Maytag, Miele, Panasonic, Samsung, Sharp, Siemens, Smeg, Toshiba, Vestel, Whirlpool, White Whale, Zanussi and more. Choose “Other” for any brand not listed.</p></section>
+  <section class="info" id="contact"><h2>Contact / order enquiries</h2><p class="muted">Shop contact details have not been supplied yet. Add a shop phone number, WhatsApp link, email and delivery area before publishing so customers can contact you.</p><p><strong>Phone:</strong> To be added &nbsp; | &nbsp; <strong>Email:</strong> To be added &nbsp; | &nbsp; <strong>Delivery:</strong> To be confirmed</p></section>
+</main>
+<footer>© 2026 Washer World · Washing machines and spare parts · <a href="#shop">Back to catalogue</a></footer>
+<script>
+const brands = ["AEG","Admiral","Amana","Ariston","Asko","Beko","Blomberg","Bosch","Brandt","Candy","Daewoo","Electrolux","Frigidaire","Fresh","GE","Gorenje","Haier","Hisense","Hoover","Hotpoint","Indesit","Kenmore","KitchenAid","LG","Midea","Maytag","Miele","Panasonic","Samsung","Sharp","Siemens","Smeg","Toshiba","Vestel","Whirlpool","White Whale","Zanussi","Other"];
+const products = [
+ {name:"LG Home Washing Machines",brand:"LG",model:"Choose an exact household model",condition:"New",category:"Washing machine",price:"Check store website",desc:"Browse complete LG household washing machines at Mansour Store. This link opens the home-washing-machine category, not an LG spare-parts search.",icon:"🧺",url:"https://mansour-store.com/collections/washing-machines",button:"Browse home washers"},
+ {name:"Samsung Home Washing Machines",brand:"Samsung",model:"Choose an exact household model",condition:"New",category:"Washing machine",price:"Check store website",desc:"Browse complete Samsung household washing machines at Mansour Store. Confirm the exact model and warranty.",icon:"🧺",url:"https://mansour-store.com/collections/washing-machines",button:"Browse home washers"},
+ {name:"Beko Home Washing Machines",brand:"Beko",model:"Choose an exact household model",condition:"New",category:"Washing machine",price:"Check store website",desc:"Browse complete Beko household washing machines at Mansour Store. Confirm the exact model and warranty.",icon:"🧺",url:"https://mansour-store.com/collections/washing-machines",button:"Browse home washers"},
+ {name:"Bosch Home Washing Machines",brand:"Bosch",model:"Choose an exact household model",condition:"New",category:"Washing machine",price:"Check store website",desc:"Browse complete Bosch household washing machines at Mansour Store. Confirm the exact model and warranty.",icon:"🧺",url:"https://mansour-store.com/collections/washing-machines",button:"Browse home washers"},
+ {name:"Used and Older Home Washing Machines",brand:"Other",model:"Various household models",condition:"Used",category:"Older model",price:"See seller listing",desc:"Browse used household washers and older models. Listings change and may not include every brand or model. Check the machine's model plate, condition and whether it has been tested.",icon:"♻️",url:"https://www.dubizzle.com.eg/en/electronics-home-appliances/home-appliances/washers-and-dryers/",button:"Browse used and older washers"},
+ {name:"Hoover Electron 1100 (older model)",brand:"Hoover",model:"Electron 1100",condition:"Used",category:"Older model",price:"Check listings",desc:"Look through household washer listings for this older model. No exact listing or stock is guaranteed; check the model plate and condition with the seller.",icon:"🧺",url:"https://www.dubizzle.com.eg/en/electronics-home-appliances/home-appliances/washers-and-dryers/",button:"Search washer listings"},
+ {name:"White Whale WD 10777 H M E (older model)",brand:"White Whale",model:"WD 10777 H M E",condition:"Used",category:"Older model",price:"Check listings",desc:"Look through household washer listings for this older model. No exact listing or stock is guaranteed; verify the full model number and condition.",icon:"🧺",url:"https://www.dubizzle.com.eg/en/electronics-home-appliances/home-appliances/washers-and-dryers/",button:"Search washer listings"},
+ {name:"Washing Machine Drain Pumps",brand:"Other",model:"Match part number and fitting",condition:"New",category:"Spare part",price:"Check parts catalogue",desc:"Browse replacement drain pumps. Compatibility depends on the washer model and pump connector; verify the part number before ordering.",icon:"⚙️",url:"https://www.fajtradingllc.com/collections/washing-machine-spare-parts/",button:"Browse spare parts"},
+ {name:"Washing Machine Door Seals",brand:"Other",model:"Match exact washer model",condition:"New",category:"Spare part",price:"Check parts catalogue",desc:"Browse replacement door seals and gaskets. Compare dimensions and part numbers with the original part.",icon:"⭕",url:"https://www.fajtradingllc.com/collections/washing-machine-spare-parts/",button:"Browse spare parts"},
+ {name:"Washing Machine Inlet Hoses",brand:"Other",model:"Check connector and length",condition:"New",category:"Accessory",price:"Check parts catalogue",desc:"Browse washer inlet hoses. Check the connector type and hose length for the household machine.",icon:"〰️",url:"https://www.fajtradingllc.com/collections/washing-machine-spare-parts/",button:"Browse spare parts"},
+ {name:"Washing Machine Motors",brand:"Other",model:"Match part number",condition:"New",category:"Spare part",price:"Check parts catalogue",desc:"Browse replacement motors. Confirm the exact part number and compatibility with the household appliance.",icon:"🔧",url:"https://www.fajtradingllc.com/collections/washing-machine-spare-parts/",button:"Browse spare parts"},
+ {name:"Washing Machine Door Locks",brand:"Other",model:"Match exact model",condition:"New",category:"Spare part",price:"Check parts catalogue",desc:"Browse replacement door locks. Match the part number and appliance model before purchase.",icon:"🔒",url:"https://www.fajtradingllc.com/collections/washing-machine-spare-parts/",button:"Browse spare parts"}
+];
+const brandSelect=document.getElementById("brand");
+brands.forEach(b=>{const o=document.createElement("option");o.value=b;o.textContent=b;brandSelect.appendChild(o)});
+function render(){
+ const q=document.getElementById("search").value.toLowerCase(), b=brandSelect.value, c=document.getElementById("condition").value, cat=document.getElementById("category").value;
+ const list=products.filter(p=>(!q||(p.name+" "+p.brand+" "+p.model+" "+p.desc).toLowerCase().includes(q))&&(!b||p.brand===b||p.desc.toLowerCase().includes(b.toLowerCase()))&&(!c||p.condition===c)&&(!cat||p.category===cat));
+ document.getElementById("stats").innerHTML=`<div class="stat"><strong>${products.length}</strong><span>Catalogue listings</span></div><div class="stat"><strong>${new Set(products.map(p=>p.brand)).size}</strong><span>Brand labels in filters</span></div><div class="stat"><strong>${products.filter(p=>p.condition==="New").length}</strong><span>New listings</span></div><div class="stat"><strong>${products.filter(p=>p.condition==="Used").length}</strong><span>Used listings</span></div>`;
+ document.getElementById("products").innerHTML=list.length?list.map(p=>{const target=p.url;const label=p.button||"Open supplier";return `<article class="card"><div class="pic">${p.icon}</div><div class="details"><span class="tag">${p.condition}</span><span class="tag">${p.category}</span><h3>${p.name}</h3><p><strong>Brand:</strong> ${p.brand}</p><p><strong>Model:</strong> ${p.model}</p><p><strong>Price:</strong> ${p.price}</p><p>${p.desc}</p><a class="btn" href="${target}" target="_blank" rel="noopener noreferrer">${label}</a></div></article>`}).join(""):'<p class="muted">No matching products. Try another search or filter.</p>';
+}
+["search","brand","condition","category"].forEach(id=>document.getElementById(id).addEventListener(id==="search"?"input":"change",render));
+render();
+</script>
+</body>
+</html>
